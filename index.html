@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad y Ética Digital · 4 temas</title>
+    <style>
+        /* --- Reset y base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f4f7fc;
+            color: #1e2a3a;
+            line-height: 1.6;
+        }
+        /* --- Encabezado y pestañas --- */
+        header {
+            background: #0b2b5c;
+            color: #fff;
+            padding: 1.2rem 2rem 0rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        header h1 i {
+            margin-right: 10px;
+            color: #f9d342;
+        }
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.2rem 0.5rem;
+            border-bottom: 3px solid #f9d342;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #c6d9f0;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: 0.2s;
+            border-bottom: 4px solid transparent;
+            margin-bottom: -3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tab-btn i { font-size: 1rem; }
+        .tab-btn:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.05);
+        }
+        .tab-btn.active {
+            color: #fff;
+            background: rgba(255,255,255,0.12);
+            border-bottom-color: #f9d342;
+        }
+        /* --- Contenedor --- */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        /* --- Contenido de pestañas (dinámico) --- */
+        .tab-content {
+            display: none;
+            animation: fade 0.4s ease;
+        }
+        .tab-content.active { display: block; }
+        @keyframes fade {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 6px 20px rgba(0,20,50,0.06);
+            border: 1px solid #eef3fa;
+            margin-bottom: 1.5rem;
+        }
+        .card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b2b5c;
+            border-bottom: 4px solid #eef3fa;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .card h2 i { color: #f9d342; }
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e3a6b;
+            margin: 1.6rem 0 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h3 i { color: #f9d342; }
+        .card p {
+            margin-bottom: 0.9rem;
+            font-size: 1.05rem;
+        }
+        .card ul, .card ol {
+            margin: 0.6rem 0 1.2rem 1.8rem;
+            font-size: 1.05rem;
+        }
+        .card li { margin-bottom: 0.5rem; }
+        .highlight {
+            background: #eef6ff;
+            border-left: 5px solid #1b4a8b;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            margin: 1.2rem 0;
+        }
+        .highlight strong { color: #0b2b5c; }
+        .badge {
+            display: inline-block;
+            background: #f9d342;
+            color: #0b2b5c;
+            font-weight: 700;
+            padding: 0.1rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-right: 6px;
+        }
+        /* Estilo para los casos */
+        .caso {
+            background: #f8faff;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            margin: 1rem 0;
+            border: 1px solid #dce6f2;
+        }
+        .caso strong {
+            color: #0b2b5c;
+            font-size: 1.1rem;
+        }
+        .caso p {
+            margin: 0.4rem 0 0 0;
+            font-size: 1rem;
+        }
+        /* Responsive */
+        @media (max-width: 650px) {
+            header h1 { font-size: 1.5rem; }
+            .tab-btn { font-size: 0.85rem; padding: 0.4rem 0.7rem; }
+            .card { padding: 1.2rem; }
+            .card h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-shield-alt"></i> Seguridad y Ética Digital</h1>
+    <nav class="tabs-nav">
+        <button class="tab-btn active" data-tab="etica"><i class="fas fa-scale-balanced"></i> Ética Digital</button>
+        <button class="tab-btn" data-tab="contrasenas"><i class="fas fa-key"></i> Contraseñas</button>
+        <button class="tab-btn" data-tab="privacidad"><i class="fas fa-user-lock"></i> Privacidad</button>
+        <button class="tab-btn" data-tab="netiqueta"><i class="fas fa-handshake"></i> Netiqueta</button>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 1: ÉTICA DIGITAL (con 5 casos)                    -->
+    <!-- ========================================================= -->
+    <div id="tab-etica" class="tab-content active">
+        <div class="card">
+            <h2><i class="fas fa-scale-balanced"></i> Ética Digital</h2>
+            <p><strong>¿Qué es la ética digital?</strong> Es la rama de la ética que estudia los dilemas morales que surgen en el uso de las tecnologías de la información y la comunicación. Implica actuar con <strong>responsabilidad, honestidad, respeto y justicia</strong> en el entorno virtual.</p>
+            <p>La ética digital nos invita a preguntarnos: <em>¿qué está bien y qué está mal en internet?</em> No se trata solo de cumplir la ley, sino de tomar decisiones que beneficien a la comunidad y no dañen a otros.</p>
+
+            <h3><i class="fas fa-list"></i> Principios básicos de la ética digital</h3>
+            <ul>
+                <li><span class="badge">Respeto</span> hacia la dignidad y privacidad de las personas.</li>
+                <li><span class="badge">Honestidad</span> al compartir información (no difundir noticias falsas o engañosas).</li>
+                <li><span class="badge">Responsabilidad</span> por las consecuencias de nuestras publicaciones y acciones en línea.</li>
+                <li><span class="badge">Justicia</span> al tratar a todos por igual, sin discriminación ni exclusión.</li>
+            </ul>
+
+            <h3 style="margin-top:2rem;"><i class="fas fa-clipboard-list"></i> 5 casos prácticos sobre Ética Digital</h3>
+            <p>Lee cada situación y reflexiona sobre cuál sería la acción éticamente correcta:</p>
+
+            <div class="caso">
+                <strong>Caso 1: La foto no autorizada</strong>
+                <p>Un compañero toma una foto vergonzosa de otro en clase y la comparte en un grupo de WhatsApp sin su permiso. La foto se empieza a reenviar rápidamente.<br>
+                <em>➜ ¿Qué harías si recibes esa foto? ¿Es ético compartirla?</em></p>
+            </div>
+
+            <div class="caso">
+                <strong>Caso 2: El rumor viral</strong>
+                <p>Alguien inventa que un estudiante hizo trampa en un examen y lo publica en redes sociales. Aunque es falso, muchos lo creen y empiezan a insultarlo en los comentarios.<br>
+                <em>➜ ¿Cómo actuarías si ves esta publicación? ¿Qué responsabilidad tienen los que comentan?</em></p>
+            </div>
+
+            <div class="caso">
+                <strong>Caso 3: Exclusión en el chat grupal</strong>
+                <p>Un grupo de amigos crea un chat para hacer un trabajo escolar, pero deciden no incluir a un compañero porque "no cae bien". Dejan que se entere por otros y lo ignoran cuando pide participar.<br>
+                <em>➜ ¿Es justo excluir a alguien así? ¿Cómo debería manejarse la formación de equipos?</em></p>
+            </div>
+
+            <div class="caso">
+                <strong>Caso 4: Suplantación de identidad "por broma"</strong>
+                <p>Un estudiante descubre que otro creó un perfil falso a su nombre en una red social y publica cosas extrañas para hacerlo quedar mal frente a sus amigos.<br>
+                <em>➜ ¿Es una broma inofensiva o un delito? ¿Qué consecuencias puede tener?</em></p>
+            </div>
+
+            <div class="caso">
+                <strong>Caso 5: Inteligencia artificial y honestidad</strong>
+                <p>Un alumno usa una IA para generar un ensayo completo y lo entrega como propio. Obtiene una buena nota, pero no aprendió nada. Su compañero se entera y duda si decirlo al profesor.<br>
+                <em>➜ ¿Es correcto usar IA sin mencionarlo? ¿Qué harías tú en el lugar del compañero que lo sabe?</em></p>
+            </div>
+
+            <div class="highlight">
+                <strong><i class="fas fa-lightbulb" style="color:#f9d342;"></i> Reflexión:</strong> La ética digital no es un conjunto de reglas fijas, sino una actitud constante de cuestionar nuestras acciones y elegir el camino que respete a los demás y a nosotros mismos.
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 2: CONTRASEÑAS SEGURAS (3.3.1)                    -->
+    <!-- ========================================================= -->
+    <div id="tab-contrasenas" class="tab-content">
+        <div class="card">
+            <h2><i class="fas fa-key"></i> 3.3.1 Contraseñas seguras</h2>
+
+            <p><strong>¿Por qué son tan importantes?</strong> Una contraseña es la llave de entrada a tus cuentas digitales (correo, redes, juegos, plataformas escolares). Si es débil, cualquier persona podría entrar, robar tu información, comprar cosas a tu nombre o hacer publicaciones falsas en tu perfil.</p>
+
+            <h3><i class="fas fa-check-circle"></i> Características de una contraseña robusta</h3>
+            <ul>
+                <li><span class="badge">Larga</span> Debe tener al menos <strong>12 caracteres</strong>. Mientras más larga, más difícil de descifrar.</li>
+                <li><span class="badge">Compleja</span> Mezcla <strong>mayúsculas, minúsculas, números y símbolos</strong> (por ejemplo: @, #, $, %, &amp;, *).</li>
+                <li><span class="badge">Única</span> Nunca uses la misma contraseña para varias cuentas. Si una se filtra, todas las demás quedarán expuestas.</li>
+                <li><span class="badge">Impredecible</span> Evita datos personales (fechas de cumpleaños, nombres de mascotas, palabras del diccionario) que sean fáciles de adivinar.</li>
+            </ul>
+
+            <div class="highlight">
+                <strong>Ejemplo de contraseña segura:</strong> <code>Mariposa#Nocturna&2025</code> (fácil de recordar, pero con mayúsculas, símbolos y números).<br />
+                <strong>Ejemplo de contraseña muy débil:</strong> <code>12345678</code> o <code>contraseña</code> o tu nombre.
+            </div>
+
+            <h3><i class="fas fa-tools"></i> Consejos prácticos para protegerlas</h3>
+            <ul>
+                <li><strong>Usa una "frase de paso" (passphrase):</strong> Elige una oración que solo tú conozcas y toma las primeras letras de cada palabra, añadiendo símbolos. Ejemplo: <em>"Mi perro Max come 2 veces al día"</em> → <code>MpMc2v@lD</code>.</li>
+                <li><strong>Activa la verificación en dos pasos (2FA):</strong> Es una capa extra de seguridad. Además de la contraseña, te llega un código al móvil o correo que debes ingresar. Así, aunque roben tu contraseña, no podrán entrar sin ese código.</li>
+                <li><strong>No compartas tus contraseñas</strong> con nadie, ni con tus mejores amigos. Si necesitan acceder a algo, usa opciones como compartir archivos con permisos específicos.</li>
+                <li><strong>Cambia tus contraseñas periódicamente</strong>, especialmente en las cuentas más importantes (correo electrónico, redes sociales, banca en línea).</li>
+            </ul>
+
+            <h3><i class="fas fa-database"></i> ¿Qué son los gestores de contraseñas?</h3>
+            <p>Son aplicaciones (como Bitwarden, 1Password o Dashlane) que guardan todas tus contraseñas en un sitio cifrado y seguro. Solo necesitas recordar una <strong>contraseña maestra</strong> para acceder a todas las demás. Así puedes tener claves largas y totalmente aleatorias sin miedo a olvidarlas.</p>
+
+            <div class="highlight">
+                <strong><i class="fas fa-exclamation-triangle"></i> Precaución:</strong> Nunca guardes tus contraseñas en notas del móvil, en mensajes de texto o en documentos sin cifrar. Si alguien tiene acceso a tu dispositivo, podría verlas fácilmente.
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 3: PRIVACIDAD Y PROTECCIÓN DE DATOS (3.3.2)       -->
+    <!-- ========================================================= -->
+    <div id="tab-privacidad" class="tab-content">
+        <div class="card">
+            <h2><i class="fas fa-user-lock"></i> 3.3.2 Privacidad y protección de datos</h2>
+
+            <p><strong>¿Qué son los datos personales?</strong> Es toda la información que te identifica o que puede usarse para conocerte: nombre y apellidos, dirección, número de teléfono, correo electrónico, fotos, ubicación, gustos, historial de búsquedas, etc. En internet, dejamos rastros de estos datos constantemente, a veces sin darnos cuenta.</p>
+
+            <h3><i class="fas fa-exclamation-triangle"></i> Principales riesgos de no cuidar tu privacidad</h3>
+            <ul>
+                <li><strong>Robo de identidad:</strong> Alguien puede usar tu nombre y documentos para abrir cuentas bancarias, contratar servicios o cometer delitos haciéndose pasar por ti.</li>
+                <li><strong>Ciberacoso o suplantación:</strong> Si tu perfil es público o compartes mucha información, los acosadores pueden usarla para hacerte daño, burlarse de ti o crear perfiles falsos a tu nombre.</li>
+                <li><strong>Publicidad y manipulación:</strong> Las empresas recopilan tus datos para mostrarte anuncios muy específicos. A veces, esa información se vende a terceros sin tu consentimiento claro.</li>
+                <li><strong>Estafas (phishing):</strong> Con tus datos personales, los delincuentes pueden enviarte correos o mensajes muy convincentes para que hagas clic en enlaces maliciosos o les des más información.</li>
+            </ul>
+
+            <div class="highlight">
+                <strong><i class="fas fa-print"></i> La huella digital es permanente:</strong> Cada publicación, like, comentario o búsqueda que haces queda registrado. Aunque borres algo, puede haber sido capturado por otros. Piensa antes de publicar: <em>"¿Me gustaría que mis padres, profesores o yo mismo en el futuro vean esto?"</em>
+            </div>
+
+            <h3><i class="fas fa-shield"></i> Cómo proteger tu privacidad en el día a día</h3>
+            <ul>
+                <li><strong>Revisa la configuración de privacidad</strong> en tus redes sociales. Establece que tus publicaciones sean visibles solo para "Amigos" o "Solo yo", nunca "Público".</li>
+                <li><strong>No compartas información sensible</strong> como tu domicilio, número de teléfono, DNI o ubicación exacta en redes sociales, juegos en línea o foros.</li>
+                <li><strong>Desconfía de aplicaciones que piden permisos extraños</strong> (acceso a tus contactos, cámara o micrófono sin justificación). Si no confías en la app, no la instales.</li>
+                <li><strong>Utiliza contraseñas diferentes</strong> para cada servicio (como vimos en el tema anterior).</li>
+                <li><strong>Activa la verificación en dos pasos</strong> en todas las cuentas que lo permitan.</li>
+                <li><strong>Reconoce el phishing:</strong> Nunca hagas clic en enlaces de correos o mensajes sospechosos que te piden ingresar tus datos. Verifica siempre el remitente.</li>
+            </ul>
+
+            <h3><i class="fas fa-gavel"></i> Conoce tus derechos digitales</h3>
+            <p>En muchos países (como en la Unión Europea con el RGPD), tienes derechos sobre tus datos personales: puedes pedir a una empresa que te informe qué datos tiene sobre ti, solicitar que los corrija o incluso que los elimine (derecho al olvido). Si usas redes sociales o plataformas, explora la sección de "Configuración de privacidad" para ver las opciones que te ofrecen.</p>
+
+            <div class="highlight">
+                <strong><i class="fas fa-check-circle"></i> Auto-evaluación:</strong> ¿Ya revisaste quién puede ver tus fotos en Instagram o Facebook? ¿Has activado la verificación en dos pasos en tu correo electrónico? Pequeños pasos marcan una gran diferencia.
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 4: NETIQUETA Y RESPETO (3.3.3)                    -->
+    <!-- ========================================================= -->
+    <div id="tab-netiqueta" class="tab-content">
+        <div class="card">
+            <h2><i class="fas fa-handshake"></i> 3.3.3 Netiqueta y respeto en entornos virtuales</h2>
+
+            <p><strong>¿Qué es la netiqueta?</strong> Es el conjunto de normas de cortesía, buenas maneras y comportamiento respetuoso que debemos seguir al comunicarnos a través de internet. Así como en la vida real saludamos, escuchamos y respetamos a los demás, en el mundo virtual también debemos hacerlo, aunque no veamos a la otra persona.</p>
+
+            <p><strong>¿Por qué es importante?</strong> La netiqueta ayuda a evitar malentendidos, conflictos y situaciones de acoso. Fomenta un ambiente digital más agradable, inclusivo y seguro para todos.</p>
+
+            <h3><i class="fas fa-list"></i> Reglas fundamentales de netiqueta</h3>
+            <ul>
+                <li><span class="badge">Piensa antes de publicar</span> Pregúntate: <strong>¿es verdad? ¿es útil? ¿es necesario? ¿puede herir a alguien?</strong> (las 4 preguntas).</li>
+                <li><span class="badge">No grites</span> Escribir <strong>TODO EN MAYÚSCULAS</strong> equivale a gritar y puede interpretarse como agresivo o faltoso.</li>
+                <li><span class="badge">Respeta las opiniones ajenas</span> Puedes discrepar, pero siempre con argumentos y sin insultos. El debate enriquece, la ofensa destruye.</li>
+                <li><span class="badge">Protege la privacidad de otros</span> No compartas fotos, conversaciones privadas o información personal de otras personas sin su permiso explícito.</li>
+                <li><span class="badge">Cuida tu lenguaje</span> Evita palabras ofensivas, discriminatorias o que perpetúen estereotipos (por raza, género, religión, orientación sexual, etc.).</li>
+                <li><span class="badge">Aporta valor</span> En comentarios, foros o chats, escribe cosas constructivas. Evita el spam, mensajes vacíos o repetitivos.</li>
+                <li><span class="badge">Reconoce tus errores</span> Si ofendiste a alguien sin querer, discúlpate de forma sincera y aprende de la situación.</li>
+            </ul>
+
+            <h3><i class="fas fa-bullhorn"></i> Ciberacoso: identifícalo y actúa con responsabilidad</h3>
+            <p>El ciberacoso es el hostigamiento repetido a través de medios digitales: mensajes ofensivos, difusión de rumores, exclusión de grupos, publicación de información privada, etc. Es una violación grave de la netiqueta y de la ética digital.</p>
+            <ul>
+                <li><strong>Si eres víctima:</strong> No respondas a las provocaciones. Guarda capturas de pantalla como evidencia. Bloquea al agresor y busca ayuda de un adulto de confianza (padres, profesor, orientador escolar).</li>
+                <li><strong>Si eres testigo:</strong> No te quedes callado. Apoya a la víctima, dile que no está sola y reporta el comportamiento a la plataforma o a un adulto. Tu silencio puede ser cómplice.</li>
+                <li><strong>Nunca participes en bromas pesadas</strong> ni compartas contenido humillante. La diversión no debe ser a costa de otros.</li>
+            </ul>
+
+            <div class="highlight">
+                <strong><i class="fas fa-heart" style="color:#e67e22;"></i> Empatía digital:</strong> Recuerda que detrás de cada pantalla hay una persona con sentimientos, miedos y alegrías. Antes de enviar un mensaje agresivo o burlón, pregúntate: <em>"¿diría esto en persona? ¿me gustaría que me lo dijeran a mí?"</em>
+            </div>
+
+            <h3><i class="fas fa-user-friends"></i> Netiqueta en diferentes entornos</h3>
+            <ul>
+                <li><strong>Redes sociales:</strong> Sé respetuoso en los comentarios, no etiquetes a personas en contenido inapropiado y pide permiso antes de publicar fotos de otros.</li>
+                <li><strong>Correo electrónico o mensajería:</strong> Usa un asunto claro, saluda y despídete, no escribas en mayúsculas y revisa la ortografía.</li>
+                <li><strong>Foros o plataformas educativas:</strong> Participa con preguntas y respuestas útiles, respeta los turnos de palabra y no interrumpas con mensajes fuera de tema.</li>
+                <li><strong>Juegos en línea:</strong> Evita el "gaming tóxico" (insultos, amenazas o abandonar partidas a propósito). Juega limpio y diviértete sin arruinar la experiencia de los demás.</li>
+            </ul>
+
+            <div class="highlight">
+                <strong><i class="fas fa-flag"></i> Recuerda:</strong> La netiqueta no es solo para evitar problemas, es para construir una comunidad digital donde todas las personas se sientan valoradas y seguras. Cada acción cuenta.
+            </div>
+        </div>
+    </div>
+
+</div> <!-- fin container -->
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT: sistema de pestañas dinámico                  -->
+<!-- ========================================================= -->
+<script>
+    (function() {
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+
+        function activateTab(tabId) {
+            contents.forEach(c => c.classList.remove('active'));
+            tabs.forEach(b => b.classList.remove('active'));
+
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.add('active');
+
+            const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            localStorage.setItem('selectedTab', tabId);
+        }
+
+        tabs.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                activateTab(tabId);
+            });
+        });
+
+        // Restaurar última pestaña
+        const saved = localStorage.getItem('selectedTab');
+        if (saved && document.querySelector(`.tab-btn[data-tab="${saved}"]`)) {
+            activateTab(saved);
+        } else {
+            // Por defecto: ética
+            if (!document.getElementById('tab-etica').classList.contains('active')) {
+                activateTab('etica');
+            }
+        }
+    })();
+</script>
+
+</body>
+</html>
